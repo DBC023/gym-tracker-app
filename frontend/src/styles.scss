@@ -1,0 +1,52 @@
+@use '@angular/material' as mat;
+
+// Base Material M3 theme
+html {
+  color-scheme: dark;
+  @include mat.theme((
+    color: (
+      primary: mat.$chartreuse-palette, // Electric Lime accent for Kinetic Dark
+      theme-type: dark,
+    ),
+    typography: Roboto,
+    density: 0,
+  ));
+}
+
+// Semantic CSS Variables — Kinetic Dark (Default)
+:root {
+  --bg-app: #0F172A;
+  --bg-card: #1E293B;
+  --text-primary: #F8FAFC;
+  --text-secondary: #94A3B8;
+  --accent-primary: #84CC16;
+  --border-subtle: #334155;
+}
+
+// Clinical Performance Light Mode
+html.light-theme {
+  color-scheme: light;
+  @include mat.theme((
+    color: (
+      primary: mat.$azure-palette, // Royal Blue accent for Clinical Light
+      theme-type: light,
+    ),
+    typography: Roboto,
+    density: 0,
+  ));
+
+  --bg-app: #F8FAFC;
+  --bg-card: #FFFFFF;
+  --text-primary: #0F172A;
+  --text-secondary: #64748B;
+  --accent-primary: #2563EB;
+  --border-subtle: #E2E8F0;
+}
+
+html, body {
+  height: 100%;
+  margin: 0;
+  background-color: var(--bg-app);
+  color: var(--text-primary);
+  font-family: Roboto, "Helvetica Neue", sans-serif;
+}

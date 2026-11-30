@@ -1,0 +1,16 @@
+<mat-toolbar class="app-toolbar">
+  <span class="brand">Gym Tracker</span>
+  <span class="spacer"></span>
+
+  <button mat-icon-button (click)="theme.toggle()" aria-label="Toggle theme">
+    <mat-icon>{{ theme.isDark() ? 'light_mode' : 'dark_mode' }}</mat-icon>
+  </button>
+
+  @if (auth.isAuthenticated()) {
+    <button mat-icon-button (click)="auth.logout()" aria-label="Logout">
+      <mat-icon>logout</mat-icon>
+    </button>
+  }
+</mat-toolbar>
+
+<router-outlet />
