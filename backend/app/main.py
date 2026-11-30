@@ -33,7 +33,7 @@ app = FastAPI(
 app.add_middleware(
     CORSMiddleware,
     allow_origins=[
-        "http://localhost:4200",  # Default Angular dev server
+        "settings.cors_origins_list",  # Default Angular dev server
     ],
     allow_credentials=True,
     allow_methods=["*"],

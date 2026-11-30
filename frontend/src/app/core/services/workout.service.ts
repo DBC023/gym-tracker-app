@@ -8,11 +8,12 @@ import {
   SetLogCreate,
   WorkoutStatus,
 } from '../models/workout.model';
+import { environment } from '../../../environments/environment';
 
 @Injectable({ providedIn: 'root' })
 export class WorkoutService {
   private readonly http = inject(HttpClient);
-  private readonly apiUrl = 'http://127.0.0.1:8000';
+  private readonly apiUrl = environment.apiUrl;
 
   getMyWorkouts(): Observable<AthleteWorkout[]> {
     return this.http.get<AthleteWorkout[]>(`${this.apiUrl}/workouts/`);
