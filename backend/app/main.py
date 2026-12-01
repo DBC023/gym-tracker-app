@@ -32,9 +32,7 @@ app = FastAPI(
 # CORS Middleware: allows your Angular frontend to call this API from a browser
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=[
-        "settings.cors_origins_list",  # Default Angular dev server
-    ],
+    allow_origins=settings.cors_origins_list,  # Default Angular dev server
     allow_credentials=True,
     allow_methods=["*"],
     allow_headers=["*"],
