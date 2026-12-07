@@ -2,6 +2,7 @@ import { Component, OnInit, inject, signal } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { MatButtonModule } from '@angular/material/button';
 import { MatCardModule } from '@angular/material/card';
+import { MatDialog, MatDialogModule } from '@angular/material/dialog';
 import { MatExpansionModule } from '@angular/material/expansion';
 import { MatFormFieldModule } from '@angular/material/form-field';
 import { MatIconModule } from '@angular/material/icon';
@@ -17,6 +18,7 @@ import {
 } from '../../../core/models/coach.model';
 import { AthleteWorkout, Exercise, SetLog } from '../../../core/models/workout.model';
 import { CoachService } from '../../../core/services/coach.service';
+import { AddAthleteDialogComponent } from './add-athlete-dialog.component';
 
 @Component({
   selector: 'app-coach-dashboard',
@@ -25,6 +27,7 @@ import { CoachService } from '../../../core/services/coach.service';
     FormsModule,
     MatTabsModule,
     MatCardModule,
+    MatDialogModule,
     MatExpansionModule,
     MatFormFieldModule,
     MatInputModule,
@@ -35,7 +38,12 @@ import { CoachService } from '../../../core/services/coach.service';
   ],
   template: `
     <div class="dashboard-container">
-      <h1 class="page-title">Coach Dashboard</h1>
+      <div class="dashboard-header">
+        <h1 class="page-title">Coach Dashboard</h1>
+        <button mat-flat-button color="primary" (click)="openAddAthleteDialog()">
+          <mat-icon>person_add</mat-icon> Add Athlete
+        </button>
+      </div>
 
       <mat-tab-group animationDuration="150ms">
         <!-- TAB 1: EXERCISE LIBRARY -->
@@ -416,7 +424,14 @@ import { CoachService } from '../../../core/services/coach.service';
       margin: 0 auto;
       padding: 20px 16px 48px;
     }
-    .page-title { margin: 0 0 16px; font-size: 26px; font-weight: 700; }
+    .dashboard-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 16px;
+      gap: 12px;
+    }
+    .page-title { margin: 0; font-size: 26px; font-weight: 700; }
 
     .tab-grid {
       display: grid;
@@ -562,6 +577,7 @@ import { CoachService } from '../../../core/services/coach.service';
 export class CoachDashboardComponent implements OnInit {
   private readonly coachService = inject(CoachService);
   private readonly snackBar = inject(MatSnackBar);
+  private readonly dialog = inject(MatDialog);
 
   protected readonly Math = Math;
   readonly muscleGroups = ['Legs', 'Chest', 'Back', 'Shoulders', 'Arms', 'Core', 'Full Body'];
@@ -603,6 +619,21 @@ export class CoachDashboardComponent implements OnInit {
     this.loadRoutines();
     this.loadAthletes();
     this.loadWorkoutHistory();
+  }
+
+  openAddAthleteDialog(): void {
+    const dialogRef = this.dialog.open(AddAthleteDialogComponent, {
+      width: '400px',
+    });
+
+    dialogRef.afterClosed().subscribe((newAthlete: User | undefined) => {
+      if (newAthlete) {
+        this.athletes.update((list) =>
+          [...list, newAthlete].sort((a, b) => a.full_name.localeCompare(b.full_name))
+        );
+        this.snackBar.open(`Athlete "${newAthlete.full_name}" added!`, 'OK', { duration: 3000 });
+      }
+    });
   }
 
   loadExercises(): void {

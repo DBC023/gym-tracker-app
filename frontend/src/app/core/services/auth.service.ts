@@ -4,6 +4,7 @@ import { Router } from '@angular/router';
 import { Observable, switchMap, tap } from 'rxjs';
 import { TokenResponse, User } from '../models/auth.model';
 import { environment } from '../../../environments/environment';
+import { CreateAthleteRequest } from '../models/auth.model';
 
 @Injectable({ providedIn: 'root' })
 export class AuthService {
@@ -46,5 +47,8 @@ export class AuthService {
     localStorage.removeItem(this.tokenKey);
     this.currentUser.set(null);
     this.router.navigate(['/login']);
+  }
+  createAthlete(payload: CreateAthleteRequest): Observable<User> {
+    return this.http.post<User>(`${this.apiUrl}/auth/athletes`, payload);
   }
 }
