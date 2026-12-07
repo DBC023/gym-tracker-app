@@ -30,8 +30,8 @@ class User(Base):
         default=uuid.uuid4,
         server_default=text("gen_random_uuid()"),
     )
-    gym_id: Mapped[uuid.UUID] = mapped_column(
-        UUID(as_uuid=True), ForeignKey("gyms.id", ondelete="CASCADE"), nullable=False
+    gym_id: Mapped[uuid.UUID | None] = mapped_column(
+        UUID(as_uuid=True), ForeignKey("gyms.id", ondelete="CASCADE"), nullable=True
     )
     coach_id: Mapped[uuid.UUID | None] = mapped_column(
         UUID(as_uuid=True), ForeignKey("users.id", ondelete="SET NULL"), nullable=True
@@ -51,7 +51,7 @@ class User(Base):
     )
 
     # Relationships
-    gym: Mapped[Gym] = relationship(back_populates="users")
+    gym: Mapped[Gym|None] = relationship(back_populates="users")
     coach: Mapped[User | None] = relationship(
         "User", remote_side=[id], back_populates="athletes"
     )

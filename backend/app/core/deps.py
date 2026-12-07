@@ -56,3 +56,13 @@ async def require_coach(
             detail="Coach or Admin privileges required",
         )
     return current_user
+async def require_admin(
+    current_user: User = Depends(get_current_user),
+) -> User:
+    """RBAC Guard: restricts endpoints strictly to platform Admins."""
+    if current_user.role != UserRole.ADMIN:
+        raise HTTPException(
+            status_code=status.HTTP_403_FORBIDDEN,
+            detail="Admin privileges required",
+        )
+    return current_user

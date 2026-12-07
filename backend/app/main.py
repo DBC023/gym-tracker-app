@@ -9,7 +9,7 @@ from sqlalchemy.ext.asyncio import AsyncSession
 from app.core.config import settings
 from app.db.session import engine, get_db
 
-from app.routers import auth, exercises,routines, set_logs, workouts
+from app.routers import auth, exercises,routines, set_logs, workouts, admin
 
 @asynccontextmanager
 async def lifespan(app: FastAPI) -> AsyncGenerator[None, None]:
@@ -42,6 +42,7 @@ app.include_router(exercises.router)
 app.include_router(routines.router)  # Add the routines router to the FastAPI app
 app.include_router(workouts.router)  # Add the workouts router to the FastAPI app
 app.include_router(set_logs.router)  # Add the set_logs router to the FastAPI app
+app.include_router(admin.router)
 
 @app.get("/health", tags=["System"])
 async def health_check(db: AsyncSession = Depends(get_db)) -> dict[str, str]:

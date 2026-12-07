@@ -23,7 +23,7 @@ def verify_password(plain_password: str, hashed_password: str) -> bool:
 
 def create_access_token(
     subject: str,
-    gym_id: str,
+    gym_id: str|None,
     role: str,
     expires_delta: timedelta | None = None,
 ) -> str:
